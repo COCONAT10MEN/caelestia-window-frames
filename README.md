@@ -14,8 +14,14 @@
 > [!NOTE]
 > **✅ Tested and working on Caelestia KDE 3.0.0** (also 2.7.x and 2.8.0) (Plasma 6.8.4, KWin 6.8.4, Wayland).
 >
-> On 3.0, turn off *Settings → Appearance → Theme & Effects → Rounded window corners*. This plugin
-> already rounds them, and that setting adds a thin coloured outline around every window.
+> Caelestia 3.0 can curve every window to match the frame (*Settings → Appearance → Theme & Effects →
+> Rounded window corners*), but it also draws a thin coloured outline. To keep the curves and drop
+> the outline, run this once, then switch that setting off and on:
+>
+> ```bash
+> sed -i -E 's/^((Inactive)?OutlineThickness)=.*/\1[$i]=0/' ~/.config/kwinrc
+> ```
+>
 > Other versions may work too. After a Plasma update, run `./rebuild.sh` once (see below).
 
 A KWin window decoration for [Caelestia KDE](https://github.com/caelestia-kde/caelestia):
